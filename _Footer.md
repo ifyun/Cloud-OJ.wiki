@@ -1,5 +1,0 @@
-![Stars](https://img.shields.io/github/stars/imcloudfloating/Cloud-OJ?logo=github)
-![Top Languages](https://img.shields.io/github/languages/top/imcloudfloating/Cloud-OJ?logo=github)
-![GitHub Workflow Status](https://img.shields.io/github/workflow/status/imcloudfloating/Cloud-OJ/Java%20CI%20with%20Maven?logo=github)
-![License](https://img.shields.io/github/license/imcloudfloating/Cloud-OJ)
-![Codacy Badge](https://api.codacy.com/project/badge/Grade/3fb7e4c059c5431799b8863218750095)
