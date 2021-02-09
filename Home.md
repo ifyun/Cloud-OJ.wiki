@@ -1,22 +1,11 @@
 ## 简介
 
-Cloud OJ 是一个微服务架构的 Online Judge 系统，基于 Spring Cloud、Vue.js。
+Cloud OJ 是一个微服务架构的 Online Judge 系统，基于 Spring Cloud、Docker、Vue.js。
 
 - 支持 Docker 一键部署
 - 扩展灵活，可以增加判题节点，只要连接到注册中心就行
-
-## 语言支持
-
-Language        | Compiler/Interpreter/Version
-----------------|-------------------------------
-C               | gcc
-C++             | g++ std=14
-Java            | OpenJDK 1.8
-Python          | 3.5
-Bash            |
-C#              | Mono
-JavaScript      | Node v14
-Kotlin          | 1.4.10
+- 题目编辑器支持 Markdown
+- 支持代码高亮
 
 ## 判题方式
 
