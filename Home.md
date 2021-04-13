@@ -2,19 +2,14 @@
 
 Cloud OJ 是一个微服务架构的 Online Judge 系统，基于 Spring Cloud、Docker、Vue.js。
 
-- 支持 Docker 一键部署
+- 支持 Docker / Docker Swarm 部署
 - 支持扩展判题节点（需要使用 NFS 存储测试数据）
+- 支持 SQL 判题（SQLite）
 - 使用 Markdown 编辑题目
 - 支持代码高亮
-- 支持自定义 Logo 和网站名称
 
-### 预览
 
-![Preview](./assets/preview.png)
-
-### 语言支持
-
-## 支持语言
+## 语言支持
 
 Language        | Compiler/Interpreter  | Version
 ----------------|-----------------------|---------------------------
