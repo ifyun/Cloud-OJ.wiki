@@ -1,6 +1,7 @@
 ## 准备
 
-1.安装 docker、docker-compose
+1. 准备 Linux 系统
+1. 安装 docker、docker-compose
 
 为了避免出现问题，请确保：
 
@@ -82,8 +83,8 @@ volumes:
 
 #### 准备
 
-- 搭建 NFS，将 NFS 中的目录挂载到宿主机的 `/var/lib/cloud_oj`
 - 搭建 Swarm 集群
+- 搭建 NFS，将 NFS 中的目录挂载到宿主机的 `/var/lib/cloud_oj`
 
 #### 设置服务的节点和数量
 
@@ -110,7 +111,7 @@ deploy:
 | Service         | Port
 | :---------------| :------------
 | registry        | 8761
-| gateway         | 80
+| gateway         | 8080
 | monitor         | 5000
 | file_service    | 8000
 | core_service    | 8001
