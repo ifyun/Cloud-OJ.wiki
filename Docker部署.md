@@ -33,6 +33,8 @@ git clone https://github.com/imcloudfloating/Cloud-OJ-Deploy.git
 
 ## Docker 部署
 
+部署前请将 `./mysql/config/my.cnf` 的权限设置为 644。
+
 ### 设置环境变量
 
 以下是编排文件中的环境变量：
