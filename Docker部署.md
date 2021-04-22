@@ -1,6 +1,6 @@
 ## 准备
 
-1. 准备 Linux 系统
+1. 准备 Linux 系统（推荐使用 Ubuntu Server）
 1. 安装 docker、docker-compose
 
 为了避免出现问题，请确保：
@@ -38,7 +38,7 @@ git clone https://github.com/imcloudfloating/Cloud-OJ-Deploy.git
 以下是编排文件中的环境变量：
 
 | Environment Name    | 说明
-| :------------------ | :------------------------------
+| :------------------ | :-------------------------------------------------
 | JAVA_OPTS           | JVM 参数，例如设置堆内存大小
 | EUREKA_SERVER       | 注册中心，填写注册中心的服务名
 | MYSQL_URL           | 数据库的 URL
@@ -50,24 +50,11 @@ git clone https://github.com/imcloudfloating/Cloud-OJ-Deploy.git
 | RABBIT_PORT         | RabbitMQ 的 端口
 | RABBIT_USER         | RabbitMQ 的用户名
 | RABBIT_PASSWORD     | RabbitMQ 的密码
-| CORE_POOL_SIZE      | 判题线程池基本大小
-| MAX_POOL_SIZE       | 判题线程池最大值
-| QUEUE_CAPACITY      | 判题线程池队列大小
+| JUDGE_POOL_SIZE     | 判题线程池大小（默认值：4）
+| COMMIT_QUEUE_LENGTH | 提交队列大小（默认值：4000，仅在第一次创建队列时生效）
 | TOKEN_VALID_TIME    | JWT Token 有效时间（单位：小时）
 
 部分环境变量可以保持默认，连接池和线程池可根据 CPU 核心数配置，另外请**务必修改 MySQL 和 RabbitMQ 的密码**。
-
-### 注意事项
-
-**以下两个数据卷的路径不可修改**：
-
-```yaml
-volumes:
-  - "/var/lib/cloud_oj:/var/lib/cloud_oj"
-  - "/tmp/code:/tmp/code"
-```
-
-> 判题使用了 Docker in Docker，容器中调用的是宿主机的 Docker，因此挂载的卷也是宿主机的。
 
 ### 单机部署
 
@@ -83,8 +70,19 @@ volumes:
 
 #### 准备
 
-- 搭建 Swarm 集群
-- 搭建 NFS，将 NFS 中的目录挂载到宿主机的 `/var/lib/cloud_oj`
+1. 搭建 Swarm 集群
+2. 搭建 NFS，修改编排文件（docker-stack.yml）：
+   
+    ```yaml
+   volumes:
+      ...
+      oj-files:
+         driver_opts:
+         type: "nfs"
+         o: "addr=192.168.1.111,rw"    # 改为你自己的 NFS 地址
+         device: ":/cloud-oj"          # 改为你自己的 NFS 目录名称
+   ```
+   > 若以上配置变更，必须删除卷重新部署才会生效。
 
 #### 设置服务的节点和数量
 
