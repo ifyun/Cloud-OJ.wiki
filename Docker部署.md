@@ -53,7 +53,6 @@ git clone https://github.com/imcloudfloating/Cloud-OJ-Deploy.git
 | RABBIT_USER         | RabbitMQ 的用户名
 | RABBIT_PASSWORD     | RabbitMQ 的密码
 | JUDGE_POOL_SIZE     | 判题线程池大小（默认值：4）
-| COMMIT_QUEUE_LENGTH | 提交队列大小（默认值：4000，仅在第一次创建队列时生效）
 | TOKEN_VALID_TIME    | JWT Token 有效时间（单位：小时）
 
 部分环境变量可以保持默认，连接池和线程池可根据 CPU 核心数配置，另外请**务必修改 MySQL 和 RabbitMQ 的密码**。
